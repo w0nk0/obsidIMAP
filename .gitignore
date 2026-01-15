@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.pyo
 .pytest_cache/
+
+# Config files with credentials
+Email_import_config*.md
+*_config.md
+*.log
