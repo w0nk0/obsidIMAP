@@ -7,6 +7,10 @@ dependencies = [
     "html2text>=2020.1.16",
 ]
 
+[project.scripts]
+obsidimap = "imap_to_obsidian:main"
+obsidimap-setup = "setup_config:main"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

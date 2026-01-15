@@ -22,6 +22,44 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uv run imap_to_obsidian.py
 ```
 
+## Initial Setup
+
+First time using obsidIMAP? Run the interactive setup wizard:
+
+```bash
+uv run setup_config.py
+```
+
+The wizard will guide you through:
+1. **Select your email provider** (Gmail, Outlook, Yahoo, or custom)
+2. **Enter your credentials** (password is hidden for security)
+3. **Configure keywords** to match emails you want to import
+4. **Set folder paths** for imported emails and processed messages
+
+**Example setup session:**
+```
+STEP 1: Select your email provider
+1. Gmail
+2. Outlook/Office365
+3. Yahoo Mail
+4. Custom/Other
+
+Select provider (1-4): 1
+
+💡 Requires App Password: https://support.google.com/accounts/answer/185833
+```
+
+**Custom output path:**
+```bash
+# Create a specific config file
+uv run setup_config.py --config Email_import_config_work.md
+
+# Preview what would be generated (dry run)
+uv run setup_config.py --dry-run
+```
+
+After setup, you can immediately run the importer with your new configuration!
+
 ## Configuration
 
 Edit `Email_import_config.md` in your Obsidian vault:
