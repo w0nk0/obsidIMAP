@@ -28,6 +28,22 @@ VAULT_ROOT = Path(os.getenv("OBSIDIAN_VAULT", "/home/nico/ObsidiMax"))
 CONFIG_FILE_DEFAULT = VAULT_ROOT / "Email_import_config.md"
 
 
+def sanitize_for_table(text):
+    """Sanitize text for markdown table cells."""
+    if not text:
+        return ""
+    # Escape pipes (they break tables)
+    text = text.replace("|", "&#124;")
+    # Remove newlines and carriage returns
+    text = text.replace("\n", " ").replace("\r", " ")
+    # Collapse multiple spaces
+    text = re.sub(r"\s+", " ", text)
+    # Limit length to prevent huge table cells
+    if len(text) > 100:
+        text = text[:97] + "..."
+    return text.strip()
+
+
 def load_config(config_path=None):
     """Load configuration from the specified config file."""
     if config_path is None:
@@ -309,12 +325,12 @@ def write_daily_log(config, stats):
         monthly_entry += "**Imported:**\n\n| # | Date | Subject | From | File |\n|---|---|---|---|---|\n"
         for i, email in enumerate(stats['imported'], 1):
             relative_path = f"../{config['import_folder']}/{email['file']}"
-            monthly_entry += f"| {i} | {email['date']} | [{email['subject']}]({relative_path}) | {email['from']} | [{email['file']}]({relative_path}) |\n"
+            monthly_entry += f"| {i} | {email['date']} | [{sanitize_for_table(email['subject'])}]({relative_path}) | {sanitize_for_table(email['from'])} | [{sanitize_for_table(email['file'])}]({relative_path}) |\n"
 
     if num_blacklisted > 0:
         monthly_entry += "\n**Blacklisted:**\n\n| # | Date | Subject | From |\n|---|---|---|---|\n"
         for i, email in enumerate(stats.get('blacklisted', []), 1):
-            monthly_entry += f"| {i} | {email['date']} | {email['subject']} | {email['from']} |\n"
+            monthly_entry += f"| {i} | {email['date']} | {sanitize_for_table(email['subject'])} | {sanitize_for_table(email['from'])} |\n"
 
     # Write to monthly log
     if monthly_log_path.exists():
